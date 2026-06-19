@@ -1,52 +1,50 @@
 # plan-first
 
-`plan-first` is a lightweight planning-first skill for Codex, Claude Code, and other skill-capable agents.
-
 `plan-first` 是一个“先判断是否需要澄清和规划，再决定规划到什么程度”的轻量 Skill。它的目标不是把每个任务都流程化，而是在需求模糊、任务复杂、容易跑偏时，让 AI 先刹车、先对齐，再执行。
 
-## What It Is / 它是什么
+## 它是什么
 
-`plan-first` helps an agent choose the lightest sufficient mode before acting:
+`plan-first` 会帮助 AI 在动手前先选择“最轻量但足够”的工作模式：
 
-- `Quick Clarify`: ask only a few high-impact questions.
-- `Light Plan`: produce a short shared understanding before implementation.
-- `Complex Task Mode`: break work down before execution, handoff, or parallelization.
+- `Quick Clarify`：只问少量真正关键的问题。
+- `Light Plan`：在执行前先形成一份简短的共同理解。
+- `Complex Task Mode`：在任务明显复杂时先拆解，再执行、交接或并行推进。
 
-中文理解可以更直接一些：
+可以把它理解成一种轻量工作流，而不是固定模板：
 
-- 它不是固定模板生成器。
-- 它不会默认创建一堆文档。
+- 它不是需求文档生成器。
+- 它不会默认创建一堆文件。
 - 它强调“少问关键问题，低风险细节直接假设并推进”。
-- 它的核心是避免 AI 对复杂任务直接开工后跑偏。
+- 它的核心价值是防止 AI 在复杂任务上直接开工后跑偏。
 
-## Who It Is For / 适合谁
+## 适合谁
 
-This repo is for:
+这个仓库适合以下几类人：
 
-- Codex users who want the agent to stop rushing into vague work.
-- Claude Code or similar users who also rely on local skill folders.
-- GitHub visitors who want a reusable planning-first workflow instead of a prompt fragment.
-- Teams who need better handoff, staged execution, and lightweight acceptance checks.
+- 使用 Codex，希望 AI 不要对模糊任务直接开做的人。
+- 使用 Claude Code 或其他支持本地 Skill 的工具，希望复用一套“先规划再执行”方法的人。
+- 在 GitHub 上寻找可复用 AI 工作流的人。
+- 需要更好地做任务交接、阶段验收和并行协作的小团队。
 
-适合的典型场景：
+常见场景包括：
 
 - “先帮我梳理需求，再做”
-- “任务有点复杂，别急着开写”
-- “这事要交给子 Agent / 新窗口 / 其他 AI 分工”
-- “先做个 brief 或拆任务，不要直接跑偏”
+- “这个任务有点复杂，先别急着开写”
+- “这件事后面要交给子 Agent / 新窗口 / 其他 AI 继续做”
+- “先做个 brief 或拆个任务，不要直接跑偏”
 
-## When to Use / 什么时候用
+## 什么时候用
 
-Use `plan-first` when:
+在以下情况下适合使用 `plan-first`：
 
-- the request is vague or underspecified
-- there are multiple plausible interpretations
-- missing information could cause rework
-- the task is multi-step, multi-file, multi-tool, or multi-stage
-- success criteria are unclear
-- the work may require handoff, coordination, or parallel execution
+- 用户需求模糊，目标不够清楚
+- 同一个需求存在多种可能解释
+- 缺少关键信息，直接执行很可能返工
+- 任务涉及多个步骤、多个文件、多个工具或多个阶段
+- 成功标准不明确
+- 后续可能需要交接、协调或并行执行
 
-中文总结：
+一句话概括就是：
 
 - 需求不清
 - 风险不低
@@ -54,40 +52,40 @@ Use `plan-first` when:
 - 验收不明确
 - 直接执行容易返工
 
-## When Not to Use / 不该什么时候用
+## 什么时候不该用
 
-Do not use `plan-first` for:
+以下情况通常不需要 `plan-first`：
 
-- simple factual questions
-- tiny, explicit edits
-- low-risk formatting changes
-- casual chat
-- tasks where the user already gave enough detail to execute safely
+- 简单事实问答
+- 很小且要求明确的修改
+- 低风险格式调整
+- 闲聊
+- 用户已经给出足够完整的信息，可以安全直接执行
 
-一句话：简单任务不要过度流程化。
+核心原则很简单：简单任务不要过度流程化。
 
-## How It Works / 它怎么工作
+## 它怎么工作
 
-`plan-first` follows a small set of rules:
+`plan-first` 的核心规则并不多：
 
-1. Do not rush into ambiguous or complex work.
-2. Ask only questions that materially affect direction, scope, cost, risk, quality, or acceptance.
-3. Ask at most 1-3 questions per round.
-4. Prefer option-based, non-expert-friendly questions.
-5. Make low-risk assumptions instead of over-questioning.
-6. For medium or complex tasks, show the brief or task plan before implementation unless the user explicitly wants direct execution or the next step is low-risk.
-7. Create documents only when they are useful.
+1. 不要急着执行模糊或复杂任务。
+2. 只问那些会明显影响方向、范围、成本、风险、质量或验收标准的问题。
+3. 每轮最多问 1-3 个问题。
+4. 尽量使用通俗、可选择、非专家友好的提问方式。
+5. 对低风险细节主动做合理假设，而不是反复追问。
+6. 对中等或复杂任务，在实施前先给出 brief 或 task plan，除非用户明确要求直接做，或者下一步本身风险很低。
+7. 文档按需创建，只在真正有帮助时才落地。
 
-常见输出形态：
+它常见的输出形式通常是：
 
-- 一段简短 brief
+- 一段简短的 brief
 - 一个轻量任务拆解
 - 一个 handoff prompt
-- 一个阶段性执行与验收框架
+- 一个分阶段执行与验收框架
 
-## Explicit Triggers / 显式触发语
+## 显式触发语
 
-Examples:
+下面这些表达都可以视为显式触发：
 
 - `use plan-first`
 - `先规划`
@@ -98,21 +96,21 @@ Examples:
 - `开 planning`
 - `先把任务拆清楚`
 
-Important:
+但要注意：
 
-Explicit trigger means “enter plan-first judgment mode”, not “force documentation or ceremony”.
+显式触发的含义是“进入 plan-first 的判断模式”，不是“强制进入重流程”。
 
-重点在这里：
+也就是说：
 
 - 显式触发 ≠ 强制建文档
 - 显式触发 ≠ 强制拆任务
-- 仍然要选择最轻量、最充分的模式
+- 仍然应该选择最轻量、最充分的模式
 
-## Planning Docs / 规划文档策略
+## 规划文档策略
 
-When documents are needed, `plan-first` uses lightweight, disposable planning files.
+当任务确实需要记录时，`plan-first` 使用的是轻量、可丢弃的规划文档，而不是正式报告。
 
-Suggested workspace layout:
+建议的目录结构如下：
 
 ```text
 planning/
@@ -121,7 +119,7 @@ planning/002-short-topic/
 planning/003-short-topic/
 ```
 
-Possible files:
+可能会按需创建的文件包括：
 
 - `brief.md`
 - `tasks.md`
@@ -129,38 +127,40 @@ Possible files:
 - `log.md`
 - `review.md`
 
-But these are optional. The skill creates them only when they help.
+这些文件都不是默认强制生成的，只有在它们对执行、验收或交接真的有帮助时才应该创建。
 
-## Compatibility / 兼容性
+## 兼容性
 
-This skill is content-portable across agents, but discovery depends on the host:
+`plan-first` 这份内容本身是可迁移的，但是否能被“自动发现并调用”，取决于宿主工具的 Skill 加载方式。
 
-- **Codex**: place the `plan-first` folder in the Codex skill directory, commonly `~/.codex/skills/`.
-- **Claude Code**: copy the same folder into the local skill directory used by your Claude Code setup.
-- **Other skill-based agents**: reuse the same `SKILL.md`, but adapt the install path to the host loader.
+常见情况如下：
 
-通俗说：
+- **Codex**：把 `plan-first` 文件夹放到 Codex 的 Skill 目录里，通常是 `~/.codex/skills/`
+- **Claude Code**：把同一份文件夹复制到 Claude Code 当前使用的本地 Skill 目录
+- **其他支持 Skill 的 Agent**：可以复用同一份 `SKILL.md`，但需要适配它们各自的安装路径和加载规则
+
+通俗说就是：
 
 - 内容本身是通用的
 - 自动发现路径不是通用的
-- 能不能“直接被调用”，取决于你的宿主工具怎么加载 Skill
+- 能不能直接被调用，取决于你的宿主工具怎么加载 Skill
 
-## Install / 安装方式
+## 安装方式
 
-If you want to use this repository directly:
+如果你想直接使用这个仓库里的内容，最简单的做法是：
 
-1. Copy the `plan-first/` folder.
-2. Put it into your agent's skill directory.
-3. Make sure the host can discover `SKILL.md`.
+1. 复制 `plan-first/` 文件夹
+2. 把它放进你所使用 Agent 的 Skill 目录
+3. 确保宿主工具能够发现其中的 `SKILL.md`
 
-For Codex, the practical shape is usually:
+对于 Codex，常见形态通常是：
 
 ```text
 ~/.codex/skills/plan-first/
   SKILL.md
 ```
 
-If you also want this README nearby, keep:
+如果你也希望 README 和 Skill 放在一起，可以保留：
 
 ```text
 ~/.codex/skills/plan-first/
@@ -168,23 +168,23 @@ If you also want this README nearby, keep:
   SKILL.md
 ```
 
-## Example Use / 最小示例
+## 最小示例
 
-User:
+用户输入：
 
 ```text
 先别执行。帮我先把这个需求拆清楚，再决定怎么做。
 ```
 
-Agent with `plan-first`:
+启用 `plan-first` 的 AI 通常会这样处理：
 
-- asks 1-3 critical questions
-- states low-risk assumptions
-- chooses `Light Plan` or `Complex Task Mode`
-- presents a brief or task plan
-- waits for confirmation if the task is medium or complex
+- 先问 1-3 个关键问题
+- 明确低风险默认假设
+- 选择 `Light Plan` 或 `Complex Task Mode`
+- 给出 brief 或 task plan
+- 如果任务属于中等或复杂，再等待用户确认后进入执行
 
-## Repo Layout / 仓库结构
+## 仓库结构
 
 ```text
 plan-first/
@@ -192,4 +192,4 @@ plan-first/
   SKILL.md
 ```
 
-This repo intentionally stays small. The goal is to ship one reusable skill cleanly, not to turn it into a large framework.
+这个仓库会刻意保持小而清晰。目标是干净地发布一个可复用 Skill，而不是把它扩展成一个很重的框架。
